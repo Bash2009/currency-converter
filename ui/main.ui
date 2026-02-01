@@ -1,0 +1,4025 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CurrencyConverterWindow</class>
+ <widget class="QMainWindow" name="CurrencyConverterWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>776</width>
+    <height>967</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Currency Converter with Historical Rates</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #f5f7fa;
+}
+
+QGroupBox {
+    font-size: 14px;
+    font-weight: bold;
+    border: 2px solid #e0e6ed;
+    border-radius: 8px;
+    margin-top: 12px;
+    padding-top: 15px;
+    background-color: white;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 15px;
+    padding: 0 8px;
+    color: #2c3e50;
+}
+
+QLabel {
+    color: #34495e;
+    font-size: 13px;
+}
+
+QLineEdit {
+    padding: 10px;
+    border: 2px solid #dfe6e9;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 14px;
+    color: #2c3e50;
+}
+
+QLineEdit:focus {
+    border: 2px solid #3498db;
+}
+
+QComboBox {
+    padding: 10px;
+    border: 2px solid #dfe6e9;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 13px;
+    color: #2c3e50;
+    min-height: 25px;
+}
+
+QComboBox:hover {
+    border: 2px solid #b2bec3;
+}
+
+QComboBox:focus {
+    border: 2px solid #3498db;
+}
+
+QComboBox::drop-down {
+    border: none;
+    padding-right: 10px;
+}
+
+QComboBox::down-arrow {
+    image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQgNkw4IDEwTDEyIDYiIHN0cm9rZT0iIzJjM2U1MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+);
+}
+
+QPushButton {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+QPushButton:hover {
+    background-color: #2980b9;
+}
+
+QPushButton:pressed {
+    background-color: #21618c;
+}
+
+QPushButton:disabled {
+    background-color: #bdc3c7;
+}
+
+QDateEdit {
+    padding: 8px;
+    border: 2px solid #dfe6e9;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 13px;
+    color: #2c3e50;
+}
+
+QDateEdit:focus {
+    border: 2px solid #3498db;
+}
+
+QDateEdit::drop-down {
+    border: none;
+    padding-right: 10px;
+}
+
+QTableWidget {
+    border: 1px solid #dfe6e9;
+    border-radius: 6px;
+    background-color: white;
+    gridline-color: #ecf0f1;
+    font-size: 13px;
+}
+
+QTableWidget::item {
+    padding: 8px;
+}
+
+QTableWidget::item:selected {
+    background-color: #3498db;
+    color: white;
+}
+
+QHeaderView::section {
+    background-color: #34495e;
+    color: white;
+    padding: 10px;
+    border: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QTabWidget::pane {
+    border: 2px solid #e0e6ed;
+    border-radius: 6px;
+    background-color: white;
+    top: -2px;
+}
+
+QTabBar::tab {
+    background-color: #ecf0f1;
+    color: #34495e;
+    padding: 10px 20px;
+    margin-right: 4px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    font-size: 13px;
+}
+
+QTabBar::tab:selected {
+    background-color: white;
+    color: #2c3e50;
+    font-weight: bold;
+    border: 2px solid #e0e6ed;
+    border-bottom: none;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #dfe6e9;
+}
+
+QMenuBar {
+    background-color: #34495e;
+    color: white;
+    padding: 4px;
+}
+
+QMenuBar::item {
+    padding: 6px 12px;
+    background-color: transparent;
+}
+
+QMenuBar::item:selected {
+    background-color: #2c3e50;
+    border-radius: 4px;
+}
+
+QMenu {
+    background-color: white;
+    border: 1px solid #dfe6e9;
+    border-radius: 4px;
+}
+
+QMenu::item {
+    padding: 8px 30px;
+    color: #2c3e50;
+}
+
+QMenu::item:selected {
+    background-color: #3498db;
+    color: white;
+}
+
+QStatusBar {
+    background-color: #ecf0f1;
+    color: #34495e;
+}
+
+QScrollArea {
+	border: none;
+	background-color: transparent;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>15</number>
+    </property>
+    <property name="leftMargin">
+     <number>15</number>
+    </property>
+    <property name="topMargin">
+     <number>15</number>
+    </property>
+    <property name="rightMargin">
+     <number>15</number>
+    </property>
+    <property name="bottomMargin">
+     <number>15</number>
+    </property>
+    <item>
+     <widget class="QScrollArea" name="scrollArea">
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="scrollAreaWidgetContents">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>729</width>
+         <height>954</height>
+        </rect>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_6">
+        <item>
+         <widget class="QGroupBox" name="converterGroupBox">
+          <property name="title">
+           <string>Currency Converter</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout">
+           <property name="leftMargin">
+            <number>20</number>
+           </property>
+           <property name="topMargin">
+            <number>25</number>
+           </property>
+           <property name="rightMargin">
+            <number>20</number>
+           </property>
+           <property name="bottomMargin">
+            <number>20</number>
+           </property>
+           <property name="spacing">
+            <number>12</number>
+           </property>
+           <item row="0" column="0">
+            <widget class="QLabel" name="labelFromCurrency">
+             <property name="text">
+              <string>From:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QLabel" name="resultLabel">
+             <property name="font">
+              <font>
+               <pointsize>-1</pointsize>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #27ae60; font-size: 18px;</string>
+             </property>
+             <property name="text">
+              <string>--</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QComboBox" name="toCurrencyCombo">
+             <item>
+              <property name="text">
+               <string>AED - UAE Dirham</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>AFN - Afghan Afghani</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ALL - Albanian Lek</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>AMD - Armenian Dram</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ANG - Netherlands Antillian Guilder</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>AOA - Angolan Kwanza</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ARS - Argentine Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>AUD - Australian Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>AWG - Aruban Florin</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>AZN - Azerbaijani Manat</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BAM - Bosnia and Herzegovina Mark</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BBD - Barbados Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BDT - Bangladeshi Taka</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BGN - Bulgarian Lev</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BHD - Bahraini Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BIF - Burundian Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BMD - Bermudian Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BND - Brunei Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BOB - Bolivian Boliviano</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BRL - Brazilian Real</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BSD - Bahamian Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BTN - Bhutanese Ngultrum</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BWP - Botswana Pula</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BYN - Belarusian Ruble</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BZD - Belize Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CAD - Canadian Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CDF - Congolese Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CHF - Swiss Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CLF - Chilean Unidad de Fomento</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CLP - Chilean Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CNH - Offshore Chinese Renminbi</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CNY - Chinese Renminbi</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>COP - Colombian Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CRC - Costa Rican Colon</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CUP - Cuban Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CVE - Cape Verdean Escudo</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CZK - Czech Koruna</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>DJF - Djiboutian Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>DKK - Danish Krone</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>DOP - Dominican Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>DZD - Algerian Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>EGP - Egyptian Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ERN - Eritrean Nakfa</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ETB - Ethiopian Birr</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>EUR - Euro</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>FJD - Fiji Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>FKP - Falkland Islands Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>FOK - Faroese Króna</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GBP - Pound Sterling</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GEL - Georgian Lari</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GGP - Guernsey Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GHS - Ghanaian Cedi</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GIP - Gibraltar Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GMD - Gambian Dalasi</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GNF - Guinean Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GTQ - Guatemalan Quetzal</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GYD - Guyanese Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>HKD - Hong Kong Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>HNL - Honduran Lempira</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>HRK - Croatian Kuna</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>HTG - Haitian Gourde</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>HUF - Hungarian Forint</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>IDR - Indonesian Rupiah</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ILS - Israeli New Shekel</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>IMP - Manx Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>INR - Indian Rupee</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>IQD - Iraqi Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>IRR - Iranian Rial</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ISK - Icelandic Króna</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>JEP - Jersey Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>JMD - Jamaican Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>JOD - Jordanian Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>JPY - Japanese Yen</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KES - Kenyan Shilling</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KGS - Kyrgyzstani Som</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KHR - Cambodian Riel</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KID - Kiribati Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KMF - Comorian Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KRW - South Korean Won</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KWD - Kuwaiti Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KYD - Cayman Islands Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KZT - Kazakhstani Tenge</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LAK - Lao Kip</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LBP - Lebanese Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LKR - Sri Lanka Rupee</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LRD - Liberian Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LSL - Lesotho Loti</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LYD - Libyan Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MAD - Moroccan Dirham</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MDL - Moldovan Leu</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MGA - Malagasy Ariary</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MKD - Macedonian Denar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MMK - Burmese Kyat</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MNT - Mongolian Tögrög</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MOP - Macanese Pataca</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MRU - Mauritanian Ouguiya</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MUR - Mauritian Rupee</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MVR - Maldivian Rufiyaa</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MWK - Malawian Kwacha</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MXN - Mexican Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MYR - Malaysian Ringgit</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MZN - Mozambican Metical</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>NAD - Namibian Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>NGN - Nigerian Naira</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>NIO - Nicaraguan Córdoba</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>NOK - Norwegian Krone</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>NPR - Nepalese Rupee</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>NZD - New Zealand Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>OMR - Omani Rial</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PAB - Panamanian Balboa</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PEN - Peruvian Sol</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PGK - Papua New Guinean Kina</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PHP - Philippine Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PKR - Pakistani Rupee</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PLN - Polish Złoty</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PYG - Paraguayan Guaraní</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>QAR - Qatari Riyal</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>RON - Romanian Leu</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>RSD - Serbian Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>RUB - Russian Ruble</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>RWF - Rwandan Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SAR - Saudi Riyal</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SBD - Solomon Islands Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SCR - Seychellois Rupee</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SDG - Sudanese Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SEK - Swedish Krona</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SGD - Singapore Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SHP - Saint Helena Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SLE - Sierra Leonean Leone</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SOS - Somali Shilling</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SRD - Surinamese Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SSP - South Sudanese Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>STN - São Tomé and Príncipe Dobra</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SYP - Syrian Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SZL - Eswatini Lilangeni</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>THB - Thai Baht</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TJS - Tajikistani Somoni</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TMT - Turkmenistan Manat</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TND - Tunisian Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TOP - Tongan Paʻanga</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TRY - Turkish Lira</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TTD - Trinidad and Tobago Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TVD - Tuvaluan Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TWD - New Taiwan Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TZS - Tanzanian Shilling</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>UAH - Ukrainian Hryvnia</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>UGX - Ugandan Shilling</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>USD - United States Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>UYU - Uruguayan Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>UZS - Uzbekistani So'm</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>VES - Venezuelan Bolívar Soberano</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>VND - Vietnamese Đồng</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>VUV - Vanuatu Vatu</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>WST - Samoan Tālā</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>XAF - Central African CFA Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>XCD - East Caribbean Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>XDR - Special Drawing Rights</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>XOF - West African CFA franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>XPF - CFP Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>YER - Yemeni Rial</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ZAR - South African Rand</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ZMW - Zambian Kwacha</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ZWL - Zimbabwean Dollar</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLineEdit" name="amountInput">
+             <property name="placeholderText">
+              <string>Enter amount</string>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="0">
+            <widget class="QLabel" name="labelExchangeRate">
+             <property name="text">
+              <string>Exchange Rate:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel" name="labelResult">
+             <property name="font">
+              <font>
+               <pointsize>-1</pointsize>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>Result:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="labelToCurrency">
+             <property name="text">
+              <string>To:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0" colspan="2">
+            <widget class="QPushButton" name="convertButton">
+             <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+             </property>
+             <property name="text">
+              <string>Convert</string>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="1">
+            <widget class="QLabel" name="exchangeRateLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #7f8c8d;</string>
+             </property>
+             <property name="text">
+              <string>--</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="fromCurrencyCombo">
+             <property name="currentText">
+              <string>USD - United States Dollar</string>
+             </property>
+             <item>
+              <property name="text">
+               <string>AED - UAE Dirham</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>AFN - Afghan Afghani</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ALL - Albanian Lek</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>AMD - Armenian Dram</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ANG - Netherlands Antillian Guilder</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>AOA - Angolan Kwanza</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ARS - Argentine Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>AUD - Australian Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>AWG - Aruban Florin</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>AZN - Azerbaijani Manat</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BAM - Bosnia and Herzegovina Mark</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BBD - Barbados Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BDT - Bangladeshi Taka</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BGN - Bulgarian Lev</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BHD - Bahraini Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BIF - Burundian Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BMD - Bermudian Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BND - Brunei Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BOB - Bolivian Boliviano</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BRL - Brazilian Real</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BSD - Bahamian Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BTN - Bhutanese Ngultrum</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BWP - Botswana Pula</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BYN - Belarusian Ruble</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>BZD - Belize Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CAD - Canadian Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CDF - Congolese Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CHF - Swiss Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CLF - Chilean Unidad de Fomento</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CLP - Chilean Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CNH - Offshore Chinese Renminbi</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CNY - Chinese Renminbi</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>COP - Colombian Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CRC - Costa Rican Colon</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CUP - Cuban Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CVE - Cape Verdean Escudo</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CZK - Czech Koruna</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>DJF - Djiboutian Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>DKK - Danish Krone</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>DOP - Dominican Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>DZD - Algerian Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>EGP - Egyptian Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ERN - Eritrean Nakfa</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ETB - Ethiopian Birr</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>EUR - Euro</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>FJD - Fiji Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>FKP - Falkland Islands Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>FOK - Faroese Króna</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GBP - Pound Sterling</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GEL - Georgian Lari</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GGP - Guernsey Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GHS - Ghanaian Cedi</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GIP - Gibraltar Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GMD - Gambian Dalasi</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GNF - Guinean Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GTQ - Guatemalan Quetzal</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>GYD - Guyanese Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>HKD - Hong Kong Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>HNL - Honduran Lempira</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>HRK - Croatian Kuna</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>HTG - Haitian Gourde</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>HUF - Hungarian Forint</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>IDR - Indonesian Rupiah</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ILS - Israeli New Shekel</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>IMP - Manx Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>INR - Indian Rupee</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>IQD - Iraqi Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>IRR - Iranian Rial</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ISK - Icelandic Króna</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>JEP - Jersey Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>JMD - Jamaican Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>JOD - Jordanian Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>JPY - Japanese Yen</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KES - Kenyan Shilling</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KGS - Kyrgyzstani Som</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KHR - Cambodian Riel</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KID - Kiribati Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KMF - Comorian Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KRW - South Korean Won</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KWD - Kuwaiti Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KYD - Cayman Islands Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>KZT - Kazakhstani Tenge</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LAK - Lao Kip</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LBP - Lebanese Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LKR - Sri Lanka Rupee</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LRD - Liberian Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LSL - Lesotho Loti</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LYD - Libyan Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MAD - Moroccan Dirham</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MDL - Moldovan Leu</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MGA - Malagasy Ariary</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MKD - Macedonian Denar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MMK - Burmese Kyat</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MNT - Mongolian Tögrög</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MOP - Macanese Pataca</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MRU - Mauritanian Ouguiya</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MUR - Mauritian Rupee</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MVR - Maldivian Rufiyaa</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MWK - Malawian Kwacha</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MXN - Mexican Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MYR - Malaysian Ringgit</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>MZN - Mozambican Metical</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>NAD - Namibian Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>NGN - Nigerian Naira</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>NIO - Nicaraguan Córdoba</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>NOK - Norwegian Krone</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>NPR - Nepalese Rupee</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>NZD - New Zealand Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>OMR - Omani Rial</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PAB - Panamanian Balboa</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PEN - Peruvian Sol</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PGK - Papua New Guinean Kina</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PHP - Philippine Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PKR - Pakistani Rupee</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PLN - Polish Złoty</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PYG - Paraguayan Guaraní</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>QAR - Qatari Riyal</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>RON - Romanian Leu</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>RSD - Serbian Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>RUB - Russian Ruble</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>RWF - Rwandan Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SAR - Saudi Riyal</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SBD - Solomon Islands Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SCR - Seychellois Rupee</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SDG - Sudanese Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SEK - Swedish Krona</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SGD - Singapore Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SHP - Saint Helena Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SLE - Sierra Leonean Leone</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SOS - Somali Shilling</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SRD - Surinamese Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SSP - South Sudanese Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>STN - São Tomé and Príncipe Dobra</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SYP - Syrian Pound</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>SZL - Eswatini Lilangeni</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>THB - Thai Baht</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TJS - Tajikistani Somoni</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TMT - Turkmenistan Manat</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TND - Tunisian Dinar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TOP - Tongan Paʻanga</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TRY - Turkish Lira</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TTD - Trinidad and Tobago Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TVD - Tuvaluan Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TWD - New Taiwan Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>TZS - Tanzanian Shilling</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>UAH - Ukrainian Hryvnia</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>UGX - Ugandan Shilling</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>USD - United States Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>UYU - Uruguayan Peso</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>UZS - Uzbekistani So'm</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>VES - Venezuelan Bolívar Soberano</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>VND - Vietnamese Đồng</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>VUV - Vanuatu Vatu</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>WST - Samoan Tālā</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>XAF - Central African CFA Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>XCD - East Caribbean Dollar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>XDR - Special Drawing Rights</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>XOF - West African CFA franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>XPF - CFP Franc</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>YER - Yemeni Rial</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ZAR - South African Rand</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ZMW - Zambian Kwacha</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ZWL - Zimbabwean Dollar</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="labelAmount">
+             <property name="text">
+              <string>Amount:</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="historicalGroupBox">
+          <property name="title">
+           <string>Historical Rates</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_2">
+           <property name="spacing">
+            <number>15</number>
+           </property>
+           <property name="leftMargin">
+            <number>20</number>
+           </property>
+           <property name="topMargin">
+            <number>25</number>
+           </property>
+           <property name="rightMargin">
+            <number>20</number>
+           </property>
+           <property name="bottomMargin">
+            <number>20</number>
+           </property>
+           <item>
+            <layout class="QHBoxLayout" name="historicalCurrencyLayout">
+             <property name="spacing">
+              <number>10</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="labelHistoricalBase">
+               <property name="font">
+                <font>
+                 <pointsize>-1</pointsize>
+                 <bold>true</bold>
+                </font>
+               </property>
+               <property name="text">
+                <string>Base:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QComboBox" name="historicalBaseCurrency">
+               <property name="currentText">
+                <string>USD - United States Dollar</string>
+               </property>
+               <item>
+                <property name="text">
+                 <string>AED - UAE Dirham</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AFN - Afghan Afghani</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ALL - Albanian Lek</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AMD - Armenian Dram</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ANG - Netherlands Antillian Guilder</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AOA - Angolan Kwanza</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ARS - Argentine Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AUD - Australian Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AWG - Aruban Florin</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AZN - Azerbaijani Manat</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BAM - Bosnia and Herzegovina Mark</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BBD - Barbados Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BDT - Bangladeshi Taka</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BGN - Bulgarian Lev</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BHD - Bahraini Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BIF - Burundian Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BMD - Bermudian Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BND - Brunei Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BOB - Bolivian Boliviano</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BRL - Brazilian Real</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BSD - Bahamian Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BTN - Bhutanese Ngultrum</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BWP - Botswana Pula</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BYN - Belarusian Ruble</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BZD - Belize Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CAD - Canadian Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CDF - Congolese Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CHF - Swiss Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CLF - Chilean Unidad de Fomento</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CLP - Chilean Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CNH - Offshore Chinese Renminbi</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CNY - Chinese Renminbi</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>COP - Colombian Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CRC - Costa Rican Colon</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CUP - Cuban Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CVE - Cape Verdean Escudo</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CZK - Czech Koruna</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>DJF - Djiboutian Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>DKK - Danish Krone</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>DOP - Dominican Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>DZD - Algerian Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>EGP - Egyptian Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ERN - Eritrean Nakfa</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ETB - Ethiopian Birr</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>EUR - Euro</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>FJD - Fiji Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>FKP - Falkland Islands Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>FOK - Faroese Króna</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GBP - Pound Sterling</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GEL - Georgian Lari</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GGP - Guernsey Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GHS - Ghanaian Cedi</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GIP - Gibraltar Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GMD - Gambian Dalasi</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GNF - Guinean Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GTQ - Guatemalan Quetzal</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GYD - Guyanese Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>HKD - Hong Kong Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>HNL - Honduran Lempira</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>HRK - Croatian Kuna</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>HTG - Haitian Gourde</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>HUF - Hungarian Forint</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>IDR - Indonesian Rupiah</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ILS - Israeli New Shekel</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>IMP - Manx Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>INR - Indian Rupee</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>IQD - Iraqi Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>IRR - Iranian Rial</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ISK - Icelandic Króna</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>JEP - Jersey Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>JMD - Jamaican Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>JOD - Jordanian Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>JPY - Japanese Yen</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KES - Kenyan Shilling</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KGS - Kyrgyzstani Som</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KHR - Cambodian Riel</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KID - Kiribati Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KMF - Comorian Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KRW - South Korean Won</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KWD - Kuwaiti Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KYD - Cayman Islands Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KZT - Kazakhstani Tenge</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>LAK - Lao Kip</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>LBP - Lebanese Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>LKR - Sri Lanka Rupee</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>LRD - Liberian Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>LSL - Lesotho Loti</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>LYD - Libyan Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MAD - Moroccan Dirham</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MDL - Moldovan Leu</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MGA - Malagasy Ariary</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MKD - Macedonian Denar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MMK - Burmese Kyat</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MNT - Mongolian Tögrög</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MOP - Macanese Pataca</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MRU - Mauritanian Ouguiya</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MUR - Mauritian Rupee</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MVR - Maldivian Rufiyaa</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MWK - Malawian Kwacha</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MXN - Mexican Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MYR - Malaysian Ringgit</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MZN - Mozambican Metical</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>NAD - Namibian Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>NGN - Nigerian Naira</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>NIO - Nicaraguan Córdoba</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>NOK - Norwegian Krone</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>NPR - Nepalese Rupee</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>NZD - New Zealand Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>OMR - Omani Rial</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PAB - Panamanian Balboa</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PEN - Peruvian Sol</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PGK - Papua New Guinean Kina</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PHP - Philippine Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PKR - Pakistani Rupee</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PLN - Polish Złoty</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PYG - Paraguayan Guaraní</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>QAR - Qatari Riyal</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>RON - Romanian Leu</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>RSD - Serbian Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>RUB - Russian Ruble</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>RWF - Rwandan Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SAR - Saudi Riyal</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SBD - Solomon Islands Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SCR - Seychellois Rupee</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SDG - Sudanese Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SEK - Swedish Krona</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SGD - Singapore Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SHP - Saint Helena Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SLE - Sierra Leonean Leone</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SOS - Somali Shilling</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SRD - Surinamese Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SSP - South Sudanese Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>STN - São Tomé and Príncipe Dobra</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SYP - Syrian Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SZL - Eswatini Lilangeni</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>THB - Thai Baht</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TJS - Tajikistani Somoni</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TMT - Turkmenistan Manat</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TND - Tunisian Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TOP - Tongan Paʻanga</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TRY - Turkish Lira</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TTD - Trinidad and Tobago Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TVD - Tuvaluan Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TWD - New Taiwan Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TZS - Tanzanian Shilling</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>UAH - Ukrainian Hryvnia</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>UGX - Ugandan Shilling</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>USD - United States Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>UYU - Uruguayan Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>UZS - Uzbekistani So'm</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>VES - Venezuelan Bolívar Soberano</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>VND - Vietnamese Đồng</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>VUV - Vanuatu Vatu</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>WST - Samoan Tālā</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>XAF - Central African CFA Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>XCD - East Caribbean Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>XDR - Special Drawing Rights</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>XOF - West African CFA franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>XPF - CFP Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>YER - Yemeni Rial</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ZAR - South African Rand</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ZMW - Zambian Kwacha</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ZWL - Zimbabwean Dollar</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="labelHistoricalTo">
+               <property name="text">
+                <string>to</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QComboBox" name="historicalToCurrency">
+               <item>
+                <property name="text">
+                 <string>AED - UAE Dirham</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AFN - Afghan Afghani</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ALL - Albanian Lek</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AMD - Armenian Dram</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ANG - Netherlands Antillian Guilder</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AOA - Angolan Kwanza</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ARS - Argentine Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AUD - Australian Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AWG - Aruban Florin</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>AZN - Azerbaijani Manat</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BAM - Bosnia and Herzegovina Mark</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BBD - Barbados Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BDT - Bangladeshi Taka</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BGN - Bulgarian Lev</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BHD - Bahraini Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BIF - Burundian Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BMD - Bermudian Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BND - Brunei Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BOB - Bolivian Boliviano</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BRL - Brazilian Real</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BSD - Bahamian Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BTN - Bhutanese Ngultrum</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BWP - Botswana Pula</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BYN - Belarusian Ruble</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>BZD - Belize Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CAD - Canadian Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CDF - Congolese Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CHF - Swiss Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CLF - Chilean Unidad de Fomento</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CLP - Chilean Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CNH - Offshore Chinese Renminbi</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CNY - Chinese Renminbi</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>COP - Colombian Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CRC - Costa Rican Colon</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CUP - Cuban Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CVE - Cape Verdean Escudo</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>CZK - Czech Koruna</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>DJF - Djiboutian Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>DKK - Danish Krone</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>DOP - Dominican Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>DZD - Algerian Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>EGP - Egyptian Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ERN - Eritrean Nakfa</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ETB - Ethiopian Birr</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>EUR - Euro</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>FJD - Fiji Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>FKP - Falkland Islands Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>FOK - Faroese Króna</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GBP - Pound Sterling</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GEL - Georgian Lari</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GGP - Guernsey Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GHS - Ghanaian Cedi</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GIP - Gibraltar Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GMD - Gambian Dalasi</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GNF - Guinean Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GTQ - Guatemalan Quetzal</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>GYD - Guyanese Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>HKD - Hong Kong Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>HNL - Honduran Lempira</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>HRK - Croatian Kuna</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>HTG - Haitian Gourde</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>HUF - Hungarian Forint</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>IDR - Indonesian Rupiah</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ILS - Israeli New Shekel</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>IMP - Manx Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>INR - Indian Rupee</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>IQD - Iraqi Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>IRR - Iranian Rial</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ISK - Icelandic Króna</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>JEP - Jersey Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>JMD - Jamaican Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>JOD - Jordanian Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>JPY - Japanese Yen</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KES - Kenyan Shilling</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KGS - Kyrgyzstani Som</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KHR - Cambodian Riel</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KID - Kiribati Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KMF - Comorian Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KRW - South Korean Won</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KWD - Kuwaiti Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KYD - Cayman Islands Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>KZT - Kazakhstani Tenge</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>LAK - Lao Kip</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>LBP - Lebanese Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>LKR - Sri Lanka Rupee</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>LRD - Liberian Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>LSL - Lesotho Loti</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>LYD - Libyan Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MAD - Moroccan Dirham</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MDL - Moldovan Leu</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MGA - Malagasy Ariary</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MKD - Macedonian Denar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MMK - Burmese Kyat</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MNT - Mongolian Tögrög</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MOP - Macanese Pataca</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MRU - Mauritanian Ouguiya</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MUR - Mauritian Rupee</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MVR - Maldivian Rufiyaa</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MWK - Malawian Kwacha</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MXN - Mexican Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MYR - Malaysian Ringgit</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>MZN - Mozambican Metical</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>NAD - Namibian Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>NGN - Nigerian Naira</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>NIO - Nicaraguan Córdoba</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>NOK - Norwegian Krone</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>NPR - Nepalese Rupee</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>NZD - New Zealand Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>OMR - Omani Rial</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PAB - Panamanian Balboa</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PEN - Peruvian Sol</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PGK - Papua New Guinean Kina</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PHP - Philippine Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PKR - Pakistani Rupee</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PLN - Polish Złoty</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>PYG - Paraguayan Guaraní</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>QAR - Qatari Riyal</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>RON - Romanian Leu</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>RSD - Serbian Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>RUB - Russian Ruble</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>RWF - Rwandan Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SAR - Saudi Riyal</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SBD - Solomon Islands Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SCR - Seychellois Rupee</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SDG - Sudanese Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SEK - Swedish Krona</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SGD - Singapore Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SHP - Saint Helena Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SLE - Sierra Leonean Leone</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SOS - Somali Shilling</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SRD - Surinamese Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SSP - South Sudanese Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>STN - São Tomé and Príncipe Dobra</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SYP - Syrian Pound</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>SZL - Eswatini Lilangeni</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>THB - Thai Baht</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TJS - Tajikistani Somoni</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TMT - Turkmenistan Manat</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TND - Tunisian Dinar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TOP - Tongan Paʻanga</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TRY - Turkish Lira</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TTD - Trinidad and Tobago Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TVD - Tuvaluan Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TWD - New Taiwan Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>TZS - Tanzanian Shilling</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>UAH - Ukrainian Hryvnia</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>UGX - Ugandan Shilling</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>USD - United States Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>UYU - Uruguayan Peso</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>UZS - Uzbekistani So'm</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>VES - Venezuelan Bolívar Soberano</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>VND - Vietnamese Đồng</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>VUV - Vanuatu Vatu</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>WST - Samoan Tālā</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>XAF - Central African CFA Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>XCD - East Caribbean Dollar</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>XDR - Special Drawing Rights</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>XOF - West African CFA franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>XPF - CFP Franc</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>YER - Yemeni Rial</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ZAR - South African Rand</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ZMW - Zambian Kwacha</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>ZWL - Zimbabwean Dollar</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_2">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout">
+             <property name="spacing">
+              <number>10</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="labelDateRange">
+               <property name="font">
+                <font>
+                 <pointsize>-1</pointsize>
+                 <bold>true</bold>
+                </font>
+               </property>
+               <property name="text">
+                <string>Date Range:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QDateEdit" name="startDateEdit">
+               <property name="displayFormat">
+                <string>MMM dd, yyyy</string>
+               </property>
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+               <property name="date">
+                <date>
+                 <year>2026</year>
+                 <month>1</month>
+                 <day>1</day>
+                </date>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="labelTo">
+               <property name="text">
+                <string>to</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QDateEdit" name="endDateEdit">
+               <property name="displayFormat">
+                <string>MMM dd, yyyy</string>
+               </property>
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+               <property name="date">
+                <date>
+                 <year>2026</year>
+                 <month>1</month>
+                 <day>1</day>
+                </date>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="fetchHistoricalButton">
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="text">
+                <string>Fetch Historical Data</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QTabWidget" name="tabWidget">
+             <property name="currentIndex">
+              <number>1</number>
+             </property>
+             <widget class="QWidget" name="graphTab">
+              <attribute name="title">
+               <string>Graph</string>
+              </attribute>
+              <layout class="QVBoxLayout" name="verticalLayout_3">
+               <item>
+                <widget class="QWidget" name="graphWidget" native="true">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>300</height>
+                  </size>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="statsTab">
+              <attribute name="title">
+               <string>Statistics</string>
+              </attribute>
+              <layout class="QVBoxLayout" name="verticalLayout_5">
+               <item>
+                <widget class="QWidget" name="statsWidget" native="true">
+                 <layout class="QFormLayout" name="formLayout">
+                  <property name="horizontalSpacing">
+                   <number>20</number>
+                  </property>
+                  <property name="verticalSpacing">
+                   <number>15</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>30</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>30</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>30</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>30</number>
+                  </property>
+                  <item row="0" column="0">
+                   <widget class="QLabel" name="labelHighest">
+                    <property name="font">
+                     <font>
+                      <pointsize>-1</pointsize>
+                      <bold>true</bold>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>Highest Rate:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="0" column="1">
+                   <widget class="QLabel" name="highestRateLabel">
+                    <property name="styleSheet">
+                     <string notr="true">color: #27ae60; font-size: 15px;</string>
+                    </property>
+                    <property name="text">
+                     <string>--</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="0">
+                   <widget class="QLabel" name="labelLowest">
+                    <property name="font">
+                     <font>
+                      <pointsize>-1</pointsize>
+                      <bold>true</bold>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>Lowest Rate:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="1">
+                   <widget class="QLabel" name="lowestRateLabel">
+                    <property name="styleSheet">
+                     <string notr="true">color: #e74c3c; font-size: 15px;</string>
+                    </property>
+                    <property name="text">
+                     <string>--</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="0">
+                   <widget class="QLabel" name="labelAverage">
+                    <property name="font">
+                     <font>
+                      <pointsize>-1</pointsize>
+                      <bold>true</bold>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>Average Rate:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="1">
+                   <widget class="QLabel" name="averageRateLabel">
+                    <property name="styleSheet">
+                     <string notr="true">color: #3498db; font-size: 15px;</string>
+                    </property>
+                    <property name="text">
+                     <string>--</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="3" column="0">
+                   <widget class="QLabel" name="labelVolatility">
+                    <property name="font">
+                     <font>
+                      <pointsize>-1</pointsize>
+                      <bold>true</bold>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>Volatility (Std Dev):</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="3" column="1">
+                   <widget class="QLabel" name="volatilityLabel">
+                    <property name="styleSheet">
+                     <string notr="true">color: #9b59b6; font-size: 15px;</string>
+                    </property>
+                    <property name="text">
+                     <string>--</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="4" column="0">
+                   <widget class="QLabel" name="labelChange">
+                    <property name="font">
+                     <font>
+                      <pointsize>-1</pointsize>
+                      <bold>true</bold>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>Total Change (%):</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="4" column="1">
+                   <widget class="QLabel" name="totalChangeLabel">
+                    <property name="styleSheet">
+                     <string notr="true">color: #e67e22; font-size: 15px;</string>
+                    </property>
+                    <property name="text">
+                     <string>--</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <spacer name="verticalSpacer">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>40</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>776</width>
+     <height>37</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>File</string>
+    </property>
+    <addaction name="actionExportData"/>
+    <addaction name="separator"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Help</string>
+    </property>
+    <addaction name="actionAbout"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionExportData">
+   <property name="text">
+    <string>Export Data...</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>Exit</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>About</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
